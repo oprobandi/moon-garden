@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap');
+
+:root {
+  /* Palette */
+  --void:    #06040f;
+  --deep:    #0d0a1a;
+  --dusk:    #160f2a;
+  --veil:    #1e1535;
+  --gold:    #c9a84c;
+  --gold2:   #e8c96d;
+  --silver:  #c4bdd6;
+  --parch:   #e8e0ce;
+  --ember:   #8b3a2a;
+  --teal:    #2a7a6a;
+  --border:  rgba(201,168,76,0.18);
+  --borderHi:rgba(201,168,76,0.45);
+  --muted:   #5a5070;
+  --muted2:  #3d3555;
+
+  /* Typography */
+  --display: 'Cinzel Decorative', 'Cinzel', serif;
+  --serif:   'Cinzel', serif;
+  --body:    'Crimson Pro', Georgia, serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--parch);
+  font-family: var(--body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Grain texture overlay */
+  position: relative;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--gold); opacity: 0.4; }
+
+/* ── Keyframes ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--twink-op, 0.2); transform: scale(1); }
+  50%       { opacity: calc(var(--twink-op, 0.2) * 3); transform: scale(1.4); }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(50px, -40px) scale(1.06); }
+  66%       { transform: translate(-35px, 30px) scale(0.95); }
+}
+@keyframes candleFlicker {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  25%       { opacity: 0.85; transform: scaleY(0.97) skewX(1deg); }
+  50%       { opacity: 0.92; transform: scaleY(1.03) skewX(-0.5deg); }
+  75%       { opacity: 0.88; transform: scaleY(0.98) skewX(0.8deg); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes rotateSlowCW {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotateSlowCCW {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes growIn {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg) translateX(-2px); }
+  50%       { transform: rotate(3deg) translateX(2px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(14px); }
+}
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmerGold {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.08); opacity: 0.9; }
+}
+@keyframes burstPart {
+  to { transform: translate(var(--bx), var(--by)) scale(0); opacity: 0; }
+}
+@keyframes runeGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(201,168,76,0.3); }
+  50%       { text-shadow: 0 0 20px rgba(201,168,76,0.8), 0 0 40px rgba(201,168,76,0.4); }
+}
+
+/* ── Utility ───────────────────────────────────── */
+.fade-up   { animation: fadeUp .7s ease both; }
+.fade-up-1 { animation: fadeUp .7s .12s ease both; opacity: 0; }
+.fade-up-2 { animation: fadeUp .7s .24s ease both; opacity: 0; }
+.fade-up-3 { animation: fadeUp .7s .36s ease both; opacity: 0; }
+.fade-up-4 { animation: fadeUp .7s .48s ease both; opacity: 0; }
+
+textarea, input { outline: none; }
+a { text-decoration: none; }
+button { font-family: var(--body); cursor: pointer; }
+
+/* Gold shimmer text effect */
+.gold-shimmer {
+  background: linear-gradient(90deg,
+    var(--gold) 0%,
+    #f0d878 40%,
+    var(--gold) 55%,
+    #f0d878 70%,
+    var(--gold) 100%);
+  background-size: 400px 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerGold 4s linear infinite;
+}
+
+/* Thin gold rule */
+.rule {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+.rule-left {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
